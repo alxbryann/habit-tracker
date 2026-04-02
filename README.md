@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Habit Tracker
 
-## Getting Started
+Aplicación de seguimiento de hábitos con autenticación, calendario y estadísticas. Código abierto bajo la [licencia MIT](LICENSE).
 
-First, run the development server:
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Características
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Cuentas con Supabase Auth (email / contraseña)
+- Crear, editar y archivar hábitos (frecuencia diaria, semanal o personalizada)
+- Marcar completados por día y ver rachas
+- Panel de estadísticas con gráficos (Recharts)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Requisitos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 20+
+- Un proyecto en [Supabase](https://supabase.com) (gratis en el plan hobby)
 
-## Learn More
+## Configuración local
 
-To learn more about Next.js, take a look at the following resources:
+1. Clona el repositorio e instala dependencias:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Copia el ejemplo de variables de entorno y rellénalo con los valores de **Project Settings → API** en el dashboard de Supabase:
 
-## Deploy on Vercel
+   ```bash
+   cp .env.local.example .env.local
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Aplica el esquema de base de datos (SQL Editor en el dashboard, CLI o `psql`). Los pasos detallados están en [`supabase/README.md`](supabase/README.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Arranca el servidor de desarrollo:
+
+   ```bash
+   npm run dev
+   ```
+
+   Abre [http://localhost:3000](http://localhost:3000).
+
+## Scripts
+
+| Comando        | Descripción              |
+| -------------- | ------------------------ |
+| `npm run dev`  | Servidor de desarrollo   |
+| `npm run build`| Compilación de producción|
+| `npm run start`| Servidor de producción   |
+| `npm run lint` | ESLint                   |
+
+## Stack
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- [Supabase](https://supabase.com/) (Auth + PostgreSQL)
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- Componentes estilo shadcn/ui (Radix)
+- [Recharts](https://recharts.org/) para gráficos
+
+## Contribuir
+
+Las pautas están en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Seguridad
+
+Para informar vulnerabilidades de forma privada, consulta [SECURITY.md](SECURITY.md). **No subas** archivos `.env` ni claves de servicio al repositorio.
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE).
