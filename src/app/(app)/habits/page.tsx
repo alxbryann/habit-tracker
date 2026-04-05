@@ -5,6 +5,7 @@ import { HudHabitRow } from '@/components/habits/hud-habit-row'
 import { useHabits, useCompletions } from '@/hooks/use-habits'
 import { useStats } from '@/hooks/use-stats'
 import { MaterialSymbol } from '@/components/ui/material-symbol'
+import { HudHabitRowSkeleton } from '@/components/layout/hud-skeletons'
 
 export default function HabitsPage() {
   const { habits, loading, archiveHabit } = useHabits()
@@ -26,9 +27,9 @@ export default function HabitsPage() {
 
       <div className="p-6 md:px-12 md:pb-12">
         {loading ? (
-          <div className="animate-pulse space-y-3">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="h-24 bg-white/5 rounded-2xl" />
+          <div className="space-y-4">
+            {[1, 2, 3, 4].map(i => (
+              <HudHabitRowSkeleton key={i} />
             ))}
           </div>
         ) : habits.length === 0 ? (

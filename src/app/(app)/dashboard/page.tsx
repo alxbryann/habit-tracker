@@ -8,6 +8,7 @@ import { useHabits, useCompletions } from '@/hooks/use-habits'
 import { useStats } from '@/hooks/use-stats'
 import { weeklyEfficiencyDelta, weeklyCompletionRatio } from '@/lib/weekly-efficiency'
 import { MaterialSymbol } from '@/components/ui/material-symbol'
+import { DashboardPageSkeleton } from '@/components/layout/hud-skeletons'
 
 const RING_R = 88
 const RING_C = 2 * Math.PI * RING_R
@@ -38,15 +39,7 @@ export default function DashboardPage() {
   const filledSegments = Math.min(4, Math.ceil(weeklyRatio * 4 - 0.001))
 
   if (habitsLoading) {
-    return (
-      <div className="flex-1 p-8 md:p-12">
-        <div className="animate-pulse space-y-4 max-w-[1440px] mx-auto">
-          <div className="h-24 bg-white/5 rounded-2xl" />
-          <div className="h-48 bg-white/5 rounded-[2rem]" />
-          <div className="h-32 bg-white/5 rounded-2xl" />
-        </div>
-      </div>
-    )
+    return <DashboardPageSkeleton />
   }
 
   return (

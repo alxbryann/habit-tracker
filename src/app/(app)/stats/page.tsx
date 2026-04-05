@@ -6,6 +6,7 @@ import { useHabits, useCompletions } from '@/hooks/use-habits'
 import { useStats } from '@/hooks/use-stats'
 import { HudPageHeader } from '@/components/layout/hud-page-header'
 import { MaterialSymbol } from '@/components/ui/material-symbol'
+import { StatsPageSkeleton } from '@/components/layout/hud-skeletons'
 
 const tickColor = '#94a3b8'
 const gridStroke = 'rgba(255,255,255,0.06)'
@@ -16,17 +17,7 @@ export default function StatsPage() {
   const stats = useStats(habits, completions)
 
   if (loading) {
-    return (
-      <div className="flex-1 min-h-screen p-8 md:p-12 space-y-6 max-w-[1440px] mx-auto">
-        <div className="h-24 bg-white/5 rounded-2xl animate-pulse" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map(i => (
-            <div key={i} className="h-32 bg-white/5 rounded-3xl animate-pulse" />
-          ))}
-        </div>
-        <div className="h-64 bg-white/5 rounded-[2rem] animate-pulse" />
-      </div>
-    )
+    return <StatsPageSkeleton />
   }
 
   return (

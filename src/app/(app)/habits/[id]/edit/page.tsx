@@ -1,21 +1,33 @@
 'use client'
 
 import { use } from 'react'
+import Link from 'next/link'
 import { HabitForm } from '@/components/habits/habit-form'
 import { HudPageHeader } from '@/components/layout/hud-page-header'
+import { HabitEditorPageSkeleton } from '@/components/layout/hud-skeletons'
 import { useHabits } from '@/hooks/use-habits'
 import type { Habit } from '@/lib/types'
 
 export default function EditHabitPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
-  const { habits, updateHabit } = useHabits()
+  const { habits, loading, updateHabit } = useHabits()
   const habit = habits.find(h => h.id === id)
+
+  if (loading) {
+    return <HabitEditorPageSkeleton />
+  }
 
   if (!habit) {
     return (
-      <div className="flex-1 min-h-screen flex flex-col items-center justify-center gap-4 p-8">
-        <div className="h-10 w-10 rounded-full border-2 border-teal-400/30 border-t-teal-400 animate-spin" />
-        <p className="text-sm text-slate-500">Cargando hábito…</p>
+      <div className="flex-1 min-h-screen flex flex-col items-center justify-center gap-6 p-8 text-center">
+        <p className="text-lg font-display font-bold text-white">No encontramos este hábito</p>
+        <p className="text-sm text-slate-500 max-w-sm">Puede haber sido archivado o el enlace no es válido.</p>
+        <Link
+          href="/habits"
+          className="inline-flex items-center justify-center px-6 py-3 bg-teal-500 text-[#05080c] rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(45,212,191,0.4)] transition-all"
+        >
+          Volver a mis hábitos
+        </Link>
       </div>
     )
   }
